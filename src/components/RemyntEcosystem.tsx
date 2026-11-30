@@ -14,7 +14,9 @@ export function RemyntEcosystem() {
             <h3>{app.name}</h3>
             <p>{app.description}</p>
             <details className="application-contribution">
-              <summary>My contributions</summary>
+              <summary>
+                My contributions<span className="sr-only"> to {app.name}</span>
+              </summary>
               <p>{app.contribution}</p>
             </details>
           </article>

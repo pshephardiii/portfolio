@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { profile } from '../content/portfolio';
 
@@ -10,15 +10,52 @@ const titles: Record<string, string> = {
 };
 
 export function Layout() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
+  const previousPath = useRef(pathname);
 
   useEffect(() => {
     document.title = titles[pathname] ?? 'Page not found — Paul Shephard';
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    const changedPage = previousPath.current !== pathname;
+    previousPath.current = pathname;
 
-    // Client-side navigation should announce the new page to keyboard/screen-reader users.
-    document.querySelector<HTMLElement>('main')?.focus({ preventScroll: true });
-  }, [pathname]);
+    // A fragment can arrive with the initial URL, before React renders its target.
+    // Keep native section links usable without stealing focus on an ordinary load.
+    if (hash) {
+      let id: string;
+
+      try {
+        id = decodeURIComponent(hash.slice(1));
+      } catch {
+        return;
+      }
+
+      const target = document.getElementById(id);
+
+      if (target) {
+        target.scrollIntoView({ behavior: 'instant', block: 'start' });
+
+        if (!target.hasAttribute('tabindex')) {
+          target.tabIndex = -1;
+          target.addEventListener(
+            'blur',
+            () => target.removeAttribute('tabindex'),
+            { once: true },
+          );
+        }
+
+        target.focus({ preventScroll: true });
+      }
+
+      return;
+    }
+
+    if (changedPage) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      document
+        .querySelector<HTMLElement>('main')
+        ?.focus({ preventScroll: true });
+    }
+  }, [pathname, hash]);
 
   return (
     <>

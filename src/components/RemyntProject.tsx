@@ -29,7 +29,10 @@ export function RemyntProject({
         <p className="project-significance">{project.significance}</p>
         <details className="technical-details">
           <summary>
-            Implementation details
+            <span>
+              Implementation details
+              <span className="sr-only"> for {project.title}</span>
+            </span>
             <span aria-hidden="true" className="details-mark" />
           </summary>
           <div>

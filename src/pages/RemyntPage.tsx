@@ -114,7 +114,10 @@ export function RemyntPage() {
               <p>{work.summary}</p>
               <details className="technical-details">
                 <summary>
-                  Implementation details
+                  <span>
+                    Implementation details
+                    <span className="sr-only"> for {work.title}</span>
+                  </span>
                   <span aria-hidden="true" className="details-mark" />
                 </summary>
                 <div>

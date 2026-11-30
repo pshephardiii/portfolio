@@ -16,7 +16,7 @@ export function LogicPreview() {
       </div>
       <div className="preview-content">
         <p className="preview-caption">An implication, explored.</p>
-        <div className="preview-formula" aria-label="P implies Q">
+        <div className="preview-formula" role="math" aria-label="P implies Q">
           P <span>→</span> Q
         </div>
         <p className="preview-instruction">
@@ -48,7 +48,7 @@ export function LogicPreview() {
                 <td>
                   <button
                     type="button"
-                    aria-label={`Inspect row ${index + 1}`}
+                    aria-label={`${selectedRow === index ? 'Selected' : 'Inspect'} row ${index + 1}`}
                     aria-pressed={selectedRow === index}
                     onClick={() => setSelectedRow(index)}
                   >
