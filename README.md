@@ -1,0 +1,39 @@
+# Paul Shephard — Portfolio
+
+A local-first portfolio built with React, TypeScript and Vite. LogicLab is the featured independent project; professional work is grouped under Remynt's four-application ecosystem.
+
+## Development
+
+Use Node.js 24.9 or later.
+
+```sh
+npm ci
+npm run dev
+```
+
+```sh
+npm run build
+npm run format:check
+```
+
+`npm run build` checks TypeScript and produces static files in `dist/`. No backend or environment variables are required. The site is not deployed yet.
+
+## Structure
+
+- `src/components/`: shared layout and the interactive truth-table illustration.
+- `src/content/portfolio.ts`: verified profile links and typed product summaries.
+- `src/pages/`: home, LogicLab, Remynt, about and not-found pages.
+- `src/styles.css`: visual tokens, shared styles and responsive layouts.
+
+## Next slices
+
+1. Review the visual foundation at desktop and mobile widths.
+2. Expand LogicLab with real screenshots, engineering decisions and the live sandbox URL once deployed.
+3. Replace neutral Remynt summaries with Paul's approved contribution descriptions, public marketing website link and authorized imagery. Add reviewed biography, résumé, LinkedIn and contact details.
+4. Final accessibility, metadata, performance and deployment checks.
+
+Do not invent professional metrics or publish private project materials. Current Remynt text describes application scope, not specific contributions. The embedded truth table is a portfolio illustration, not a LogicLab screenshot.
+
+## Hosting
+
+Hosting is intentionally unconfigured. Static hosting must serve `index.html` for UI routes such as `/work/logiclab`, while keeping missing assets as errors. The future portfolio root domain and LogicLab subdomain remain separate deployments. Google Fonts are currently loaded remotely with system fallbacks; self-hosting can be considered during release preparation.
