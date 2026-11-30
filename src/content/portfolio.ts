@@ -35,21 +35,3 @@ export const professionalApplications: ProfessionalApplication[] = [
     description: 'A dedicated application for Remynt partners.',
   },
 ];
-
-export const logicLabCapabilities = [
-  {
-    title: 'Truth tables',
-    description:
-      'Build propositional formulas, complete tables and check answers.',
-  },
-  {
-    title: 'Logical derivations',
-    description:
-      'Construct Fitch and dependency proofs with deterministic rule checking.',
-  },
-  {
-    title: 'Truth trees',
-    description:
-      'Build semantic tableaux and assess whether an argument is valid.',
-  },
-];

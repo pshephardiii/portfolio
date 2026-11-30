@@ -20,15 +20,16 @@ npm run format:check
 
 ## Structure
 
-- `src/components/`: shared layout and the interactive truth-table illustration.
-- `src/content/portfolio.ts`: verified profile links and typed product summaries.
+- `src/components/`: shared layout, interactive truth-table illustration and product screenshot gallery.
+- `src/content/`: verified profile links, product summaries and LogicLab case-study content.
+- `public/images/logiclab/`: real local-build screenshots of curated practice examples. These contain sample work rather than student or account data.
 - `src/pages/`: home, LogicLab, Remynt, about and not-found pages.
 - `src/styles.css`: visual tokens, shared styles and responsive layouts.
 
 ## Next slices
 
-1. Review the visual foundation at desktop and mobile widths.
-2. Expand LogicLab with real screenshots, engineering decisions and the live sandbox URL once deployed.
+1. Review the visual foundation and expanded LogicLab case study.
+2. Add the LogicLab sandbox URL once deployed; current screenshots and engineering notes describe implemented local workflows.
 3. Replace neutral Remynt summaries with Paul's approved contribution descriptions, public marketing website link and authorized imagery. Add reviewed biography, résumé, LinkedIn and contact details.
 4. Final accessibility, metadata, performance and deployment checks.
 
