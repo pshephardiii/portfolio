@@ -53,6 +53,8 @@ export function Layout() {
         </div>
         <div className="footer-links">
           <Link to="/about">About & contact</Link>
+          <a href={`mailto:${profile.email}`}>Email</a>
+          <a href={profile.linkedIn}>LinkedIn</a>
           <a href={profile.github}>GitHub</a>
         </div>
       </footer>
