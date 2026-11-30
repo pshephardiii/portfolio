@@ -1059,3 +1059,303 @@ h1 {
     padding: 2rem 1.5rem;
   }
 }
+
+/* Professional work uses the same editorial rhythm, with detail on demand. */
+.case-contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 2rem;
+  padding-block: 1.4rem;
+  border-bottom: 1px solid var(--line);
+}
+.case-contents a {
+  font-size: 0.875rem;
+  color: #506079;
+  text-decoration-color: #b3bfd1;
+  padding-block: 0.35rem;
+}
+.remynt-project {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 4.5rem;
+  padding-block: 2.5rem;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 2rem;
+}
+.remynt-project header h3 {
+  font-size: clamp(1.45rem, 2.3vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.3;
+  margin-top: 0.85rem;
+  max-width: 21rem;
+}
+.remynt-project-body dl {
+  margin: 0;
+}
+.remynt-project-body dt {
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.remynt-project-body dd {
+  margin: 0.5rem 0 1.4rem;
+  color: var(--muted);
+  line-height: 1.75;
+}
+.project-significance {
+  border-left: 2px solid #9fb3d4;
+  padding-left: 1.2rem;
+  color: #405879;
+  font-size: 0.95rem;
+}
+.technical-details {
+  margin-top: 1.4rem;
+  border-top: 1px solid var(--line);
+}
+.technical-details summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  list-style: none;
+  padding-block: 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.technical-details summary::-webkit-details-marker {
+  display: none;
+}
+.technical-details summary:hover {
+  color: var(--accent);
+}
+.details-mark {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-bottom: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  margin-right: 0.25rem;
+  flex-shrink: 0;
+}
+.technical-details[open] > summary .details-mark {
+  transform: rotate(225deg);
+}
+.technical-details > div {
+  padding-bottom: 0.5rem;
+}
+.technical-details > div > p {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.technical-details > div > p + p {
+  margin-top: 1rem;
+}
+.remynt-application-section {
+  padding-bottom: 4rem;
+}
+.remynt-ecosystem {
+  margin: 0;
+  border: 1px solid #d8e1ee;
+  border-radius: 0.7rem;
+  background: #edf1f7;
+  padding: 1.8rem;
+}
+.ecosystem-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+}
+.ecosystem-header > span:last-child {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.ecosystem-applications {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+.ecosystem-applications > article {
+  background: #fafbfd;
+  border: 1px solid #d6dfed;
+  border-radius: 0.4rem;
+  padding: 1.5rem;
+}
+.ecosystem-audience {
+  color: #52698f;
+  font-size: 0.78rem;
+}
+.ecosystem-applications h3 {
+  font-size: 1.2rem;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  margin-top: 0.6rem;
+}
+.ecosystem-applications article > p:last-of-type {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 0.7rem;
+}
+.application-contribution {
+  border-top: 1px solid #dce3ee;
+  margin-top: 1.1rem;
+}
+.application-contribution summary {
+  padding-top: 0.9rem;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+.application-contribution p {
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin-top: 0.8rem;
+}
+.ecosystem-foundations {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  align-items: start;
+  gap: 2rem;
+  margin-top: 1rem;
+  padding: 1.8rem;
+  background: #223653;
+  color: #e8edf6;
+  border-radius: 0.4rem;
+}
+.ecosystem-foundations .eyebrow {
+  color: #b5c8e5;
+}
+.ecosystem-foundations h3 {
+  font-size: 1.2rem;
+  letter-spacing: -0.03em;
+  margin-top: 0.65rem;
+}
+.ecosystem-foundations p:not(.eyebrow) {
+  font-size: 0.95rem;
+  color: #c1cee2;
+  margin-top: 0.8rem;
+}
+.ecosystem-foundations .tags {
+  margin: 0;
+  justify-content: end;
+}
+.ecosystem-foundations .tags li {
+  border-color: #587094;
+  color: #d7e2f4;
+  font-size: 0.8rem;
+}
+.remynt-ecosystem > figcaption {
+  font-size: 0.8rem;
+  color: #596a81;
+  margin-top: 1.3rem;
+  line-height: 1.7;
+  max-width: 55rem;
+}
+.supporting-work-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+  padding-block: 1rem 3.5rem;
+  align-items: start;
+}
+.supporting-work-grid h3 {
+  font-size: 1.12rem;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.5;
+}
+.supporting-work-grid article > p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 0.9rem;
+}
+.investor-demo {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 4rem;
+  padding: 3rem;
+  border: 1px solid #dce2ed;
+  background: #edf0f7;
+  border-radius: 0.7rem;
+}
+.investor-demo h2,
+.remynt-ownership h2 {
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  line-height: 1.25;
+  letter-spacing: -0.05em;
+  font-weight: 600;
+  margin-top: 0.9rem;
+}
+.investor-demo > div > p:not(.eyebrow) {
+  color: var(--muted);
+}
+.investor-demo > div > p + p {
+  margin-top: 1.2rem;
+}
+.remynt-ownership {
+  padding-block: 4rem 3rem;
+  border-bottom: 1px solid var(--line);
+}
+.remynt-ownership p:not(.eyebrow) {
+  max-width: 45rem;
+  color: var(--muted);
+  margin-top: 1.4rem;
+}
+@media (max-width: 1000px) {
+  .remynt-project {
+    gap: 2.5rem;
+  }
+  .ecosystem-foundations {
+    grid-template-columns: 1fr;
+    gap: 1.3rem;
+  }
+  .ecosystem-foundations .tags {
+    justify-content: start;
+  }
+  .supporting-work-grid {
+    gap: 1.8rem;
+  }
+  .investor-demo {
+    padding: 2rem;
+    gap: 2rem;
+  }
+}
+@media (max-width: 760px) {
+  .case-contents {
+    gap: 0.5rem 1.5rem;
+  }
+  .remynt-project {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding-block: 2rem;
+  }
+  .remynt-project header h3 {
+    max-width: none;
+  }
+  .remynt-ecosystem {
+    padding: 1rem;
+  }
+  .ecosystem-header {
+    flex-direction: column;
+    align-items: start;
+    gap: 0.3rem;
+  }
+  .ecosystem-applications {
+    grid-template-columns: 1fr;
+  }
+  .ecosystem-applications > article,
+  .ecosystem-foundations {
+    padding: 1.3rem;
+  }
+  .supporting-work-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .investor-demo {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 1.5rem;
+  }
+}

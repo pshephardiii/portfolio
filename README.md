@@ -30,10 +30,10 @@ npm run format:check
 
 1. Review the visual foundation and expanded LogicLab case study.
 2. Add the LogicLab sandbox URL once deployed; current screenshots and engineering notes describe implemented local workflows.
-3. Replace neutral Remynt summaries with Paul's approved contribution descriptions, public marketing website link and authorized imagery. Add reviewed biography, résumé, LinkedIn and contact details.
+3. Review the Remynt contribution draft against the supplied source brief before publication. Add any approved imagery, reviewed biography, résumé, LinkedIn and contact details.
 4. Final accessibility, metadata, performance and deployment checks.
 
-Do not invent professional metrics or publish private project materials. Current Remynt text describes application scope, not specific contributions. The embedded truth table is a portfolio illustration, not a LogicLab screenshot.
+Do not invent professional metrics or publish private project materials. Remynt copy is drafted from Paul’s supplied source brief, with public-safe application summaries and first-person contributions. Unconfirmed metrics and unfinished projects are omitted; publication/disclosure review remains pending. The embedded truth table is a portfolio illustration, not a LogicLab screenshot.
 
 ## Hosting
 

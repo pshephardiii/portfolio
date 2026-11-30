@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { LogicPreview } from '../components/LogicPreview';
-import { professionalApplications } from '../content/portfolio';
+import { professionalApplications } from '../content/remynt';
 
 export function HomePage() {
   return (
@@ -61,8 +61,8 @@ export function HomePage() {
             <p className="eyebrow">Professional work</p>
             <h3>Remynt</h3>
             <p>
-              Four applications. <br />
-              One product ecosystem.
+              A connected product. <br />
+              Work across the stack.
             </p>
             <Link className="text-link" to="/work/remynt">
               Explore professional work
