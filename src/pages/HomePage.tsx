@@ -52,8 +52,14 @@ export function HomePage() {
               <li>PostgreSQL</li>
             </ul>
             <div className="project-links">
-              <a className="button button-primary" href={profile.logicLabUrl}>
+              <a
+                className="button button-primary"
+                href={profile.logicLabUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 Try LogicLab
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>
               <Link className="text-link" to="/work/logiclab">
                 Read the case study

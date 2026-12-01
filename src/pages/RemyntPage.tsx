@@ -31,8 +31,14 @@ export function RemyntPage() {
           My work ranged from independently designed product improvements to
           reusable QA tooling and auditable operational workflows.
         </p>
-        <a className="text-link" href={remyntWebsite}>
+        <a
+          className="text-link"
+          href={remyntWebsite}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           Visit Remynt’s public website
+          <span className="sr-only"> (opens in a new tab)</span>
         </a>
       </header>
 

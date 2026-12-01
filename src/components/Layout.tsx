@@ -91,8 +91,12 @@ export function Layout() {
         <div className="footer-links">
           <Link to="/about">About & contact</Link>
           <a href={`mailto:${profile.email}`}>Email</a>
-          <a href={profile.linkedIn}>LinkedIn</a>
-          <a href={profile.github}>GitHub</a>
+          <a href={profile.linkedIn} target="_blank" rel="noopener noreferrer">
+            LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          <a href={profile.github} target="_blank" rel="noopener noreferrer">
+            GitHub<span className="sr-only"> (opens in a new tab)</span>
+          </a>
         </div>
       </footer>
     </>

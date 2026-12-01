@@ -27,8 +27,14 @@ export function AboutPage() {
           >
             Download résumé (PDF)
           </a>
-          <a className="text-link" href={profile.linkedIn}>
+          <a
+            className="text-link"
+            href={profile.linkedIn}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Connect on LinkedIn
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </div>
       </header>
@@ -75,10 +81,22 @@ export function AboutPage() {
           </a>
           <ul className="contact-profiles">
             <li>
-              <a href={profile.linkedIn}>LinkedIn</a>
+              <a
+                href={profile.linkedIn}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+              </a>
             </li>
             <li>
-              <a href={profile.github}>GitHub</a>
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub<span className="sr-only"> (opens in a new tab)</span>
+              </a>
             </li>
           </ul>
           <p className="contact-location">Remote</p>

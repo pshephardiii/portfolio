@@ -29,11 +29,23 @@ export function LogicLabPage() {
           problems, assign work and review the reasoning behind the answers.
         </p>
         <div className="project-links">
-          <a className="button button-primary" href={profile.logicLabUrl}>
+          <a
+            className="button button-primary"
+            href={profile.logicLabUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Try LogicLab
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
-          <a className="text-link" href={profile.logicLabSource}>
+          <a
+            className="text-link"
+            href={profile.logicLabSource}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Explore the source
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </div>
       </header>
@@ -213,8 +225,11 @@ export function LogicLabPage() {
           <a
             className="text-link"
             href={`${profile.logicLabSource}/blob/main/docs/architecture/overview.md`}
+            target="_blank"
+            rel="noopener noreferrer"
           >
             Read the architecture notes
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </div>
       </section>
@@ -229,8 +244,14 @@ export function LogicLabPage() {
             is new to you.
           </p>
         </div>
-        <a className="button button-primary" href={profile.logicLabUrl}>
+        <a
+          className="button button-primary"
+          href={profile.logicLabUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           Open the live sandbox
+          <span className="sr-only"> (opens in a new tab)</span>
         </a>
       </section>
       <nav className="case-next" aria-label="More work">
