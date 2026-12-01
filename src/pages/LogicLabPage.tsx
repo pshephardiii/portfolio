@@ -28,9 +28,14 @@ export function LogicLabPage() {
           tables, construct proofs and explore truth trees; instructors create
           problems, assign work and review the reasoning behind the answers.
         </p>
-        <a className="button button-primary" href={profile.logicLabSource}>
-          Explore the source
-        </a>
+        <div className="project-links">
+          <a className="button button-primary" href={profile.logicLabUrl}>
+            Try LogicLab
+          </a>
+          <a className="text-link" href={profile.logicLabSource}>
+            Explore the source
+          </a>
+        </div>
       </header>
 
       <dl className="project-facts">
@@ -219,12 +224,13 @@ export function LogicLabPage() {
           <p className="eyebrow">Explore further</p>
           <h2 id="explore-title">Take a closer look.</h2>
           <p>
-            The public practice sandbox is being prepared for deployment. The
-            source and technical documentation are available now.
+            Try the live practice sandbox without an account. Sample problems
+            and step-by-step walkthroughs offer a starting point—even if logic
+            is new to you.
           </p>
         </div>
-        <a className="button button-primary" href={profile.logicLabSource}>
-          View LogicLab on GitHub
+        <a className="button button-primary" href={profile.logicLabUrl}>
+          Open the live sandbox
         </a>
       </section>
       <nav className="case-next" aria-label="More work">

@@ -29,7 +29,7 @@ npm run format:check
 ## Next slices
 
 1. Review the visual foundation and expanded LogicLab case study.
-2. Add the LogicLab sandbox URL once deployed; current screenshots and engineering notes describe implemented local workflows.
+2. The live LogicLab practice sandbox is linked at https://logiclab.paulshephard.com. Current screenshots were captured from the local practice build; the broader instructor/student workflows remain outside the public sandbox.
 3. Review the Remynt contribution draft against the supplied source brief before publication. Add any approved imagery; About, contact links and the downloadable résumé are now populated from Paul’s supplied material.
 4. Review content, then complete hosting metadata/performance setup and hosted checks. The focused local [visual/accessibility review](docs/visual-accessibility-review.md) is complete; its limitations and remaining checks are recorded there.
 

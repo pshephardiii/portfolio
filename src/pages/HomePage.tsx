@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { LogicPreview } from '../components/LogicPreview';
+import { profile } from '../content/portfolio';
 import { professionalApplications } from '../content/remynt';
 
 export function HomePage() {
@@ -50,9 +51,14 @@ export function HomePage() {
               <li>Node.js</li>
               <li>PostgreSQL</li>
             </ul>
-            <Link className="button button-primary" to="/work/logiclab">
-              Explore LogicLab
-            </Link>
+            <div className="project-links">
+              <a className="button button-primary" href={profile.logicLabUrl}>
+                Try LogicLab
+              </a>
+              <Link className="text-link" to="/work/logiclab">
+                Read the case study
+              </Link>
+            </div>
           </div>
           <LogicPreview />
         </article>

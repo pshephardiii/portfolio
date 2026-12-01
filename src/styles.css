@@ -1603,3 +1603,10 @@ h1 {
     border: 1px solid ButtonText;
   }
 }
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
