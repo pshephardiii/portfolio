@@ -16,7 +16,7 @@ npm run build
 npm run format:check
 ```
 
-`npm run build` checks TypeScript and produces static files in `dist/`. No backend or environment variables are required. The site is not deployed yet.
+`npm run build` checks TypeScript and produces static files in `dist/`. No backend or environment variables are required. Hosting preparation is in place; the first deployment is pending AWS/GitHub setup.
 
 ## Structure
 
@@ -39,4 +39,6 @@ The public résumé is `public/resume/Paul-Shephard-Resume.pdf`, copied from Pau
 
 ## Hosting
 
-Hosting is intentionally unconfigured. Static hosting must serve `index.html` for UI routes such as `/work/logiclab`, while keeping missing assets as errors. The future portfolio root domain and LogicLab subdomain remain separate deployments. Google Fonts are currently loaded remotely with system fallbacks; self-hosting can be considered during release preparation.
+Static AWS hosting templates and manual GitHub release workflows are prepared. Follow [the deployment guide](docs/deployment.md) for the certificate, private S3/CloudFront site, scoped OIDC role, Namecheap DNS and later feedback releases. The portfolio root domain and LogicLab subdomain remain separate deployments. Google Fonts load remotely with system fallbacks.
+
+Deployment checks: `npm run test:deployment`. Main pushes run CI; publishing requires manually running **Release portfolio** after CI passes.

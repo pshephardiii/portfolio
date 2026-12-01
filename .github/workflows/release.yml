@@ -1,0 +1,81 @@
+name: Release portfolio
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: portfolio-production
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    env:
+      AWS_REGION: us-east-1
+      AWS_ACCOUNT_ID: ${{ vars.AWS_ACCOUNT_ID }}
+      RELEASE_ROLE_ARN: ${{ vars.RELEASE_ROLE_ARN }}
+      FRONTEND_BUCKET: ${{ vars.FRONTEND_BUCKET }}
+      SITE_URL: ${{ vars.SITE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require successful CI for this exact commit
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const { data } = await github.rest.actions.listWorkflowRuns({
+              ...context.repo, workflow_id: 'ci.yml', head_sha: context.sha,
+              status: 'success', per_page: 10
+            });
+            if (!data.workflow_runs.some(run => run.event === 'push' && run.head_branch === 'main')) {
+              throw new Error('This exact main commit needs a successful push CI run.');
+            }
+      - name: Validate release configuration
+        run: |
+          [[ "$AWS_ACCOUNT_ID" =~ ^[0-9]{12}$ ]]
+          [[ "$RELEASE_ROLE_ARN" =~ ^arn:aws:iam::${AWS_ACCOUNT_ID}:role/[A-Za-z0-9_+=,.@/-]+$ ]]
+          [[ "$FRONTEND_BUCKET" =~ ^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$ ]]
+          [[ "$SITE_URL" =~ ^https://[a-z0-9.-]+$ ]]
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run test:deployment
+      - run: npm run build
+      - name: Retain the built site for recovery
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-${{ github.sha }}-${{ github.run_id }}
+          path: dist/
+          retention-days: 30
+          if-no-files-found: error
+      - uses: aws-actions/configure-aws-credentials@v6.3.1
+        with:
+          role-to-assume: ${{ vars.RELEASE_ROLE_ARN }}
+          allowed-account-ids: ${{ vars.AWS_ACCOUNT_ID }}
+          aws-region: us-east-1
+          role-session-name: portfolio-${{ github.run_id }}
+          unset-current-credentials: true
+      - name: Publish assets before the entry document
+        run: |
+          set -euo pipefail
+          aws s3 cp dist/ "s3://$FRONTEND_BUCKET/" --recursive --exclude 'index.html' --exclude 'assets/*' --cache-control 'no-cache,no-store,must-revalidate' --only-show-errors
+          aws s3 cp dist/assets/ "s3://$FRONTEND_BUCKET/assets/" --recursive --cache-control 'public,max-age=31536000,immutable' --only-show-errors
+          index_version=$(aws s3api put-object --bucket "$FRONTEND_BUCKET" --key index.html --body dist/index.html --content-type 'text/html; charset=utf-8' --cache-control 'no-cache,no-store,must-revalidate' --metadata "commit=$GITHUB_SHA" --query VersionId --output text)
+          printf '### Portfolio publication\n\nCommit: `%s`\n\nIndex version: `%s`\n\nURL: %s\n' "$GITHUB_SHA" "$index_version" "$SITE_URL" >> "$GITHUB_STEP_SUMMARY"
+      - name: Check hosted routes and published entry document
+        run: |
+          set -euo pipefail
+          for route in / /about /work/logiclab /work/remynt; do
+            curl --fail --silent --show-error --retry 5 --retry-delay 5 --retry-all-errors --connect-timeout 10 --max-time 30 "$SITE_URL$route" -o /tmp/portfolio-index.html
+            cmp dist/index.html /tmp/portfolio-index.html
+          done
+          curl --fail --silent --show-error "$SITE_URL/resume/Paul-Shephard-Resume.pdf" -o /tmp/resume.pdf
+          cmp dist/resume/Paul-Shephard-Resume.pdf /tmp/resume.pdf
