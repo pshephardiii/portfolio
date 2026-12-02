@@ -10,7 +10,7 @@
     "check": "tsc -b",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test:deployment": "node --test scripts/deployment.test.mjs"
+    "test:deployment": "node --test scripts/*.test.mjs"
   },
   "dependencies": {
     "react": "^19.2.0",

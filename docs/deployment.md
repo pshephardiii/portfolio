@@ -8,7 +8,7 @@ The portfolio is a static React/Vite site. A private, versioned S3 bucket holds 
 
 Vite's hashed `/assets/` files are cached for one year. Other objects use no-cache headers and the default CloudFront behavior disables caching. Old hashed assets are retained so already-open pages can still load them. Screenshots and the resume keep stable paths and are updated in place; a release is not a fully atomic snapshot of every public file.
 
-`CI` runs for main pushes and pull requests. `Release portfolio` is manual, main-only, serialized and requires successful push CI for the exact selected commit. It builds/checks the site before assuming the scoped AWS role, retains a GitHub build artifact for 30 days, uploads supporting files first and publishes `index.html` last. It then checks hosted UI routes and the resume. Pushing main alone does not deploy anything.
+`CI` runs for main pushes and pull requests. `Release portfolio` is manual, main-only, serialized and requires successful push CI for the exact selected commit. The CI gate reads paginated workflow history without server-side status/SHA search filters, then checks the exact commit, main branch, push event and completed-success result locally. It builds/checks the site before assuming the scoped AWS role, retains a GitHub build artifact for 30 days, uploads supporting files first and publishes `index.html` last. It then checks hosted UI routes and the resume. Pushing main alone does not deploy anything.
 
 ## Initial setup: guided steps
 
