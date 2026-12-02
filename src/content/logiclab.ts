@@ -49,17 +49,17 @@ export const learningDecisions = [
   {
     title: 'Let students do the reasoning.',
     description:
-      'Checking is an explicit action. Students can construct their work before requesting feedback, while keyboard guides and rule references remain close at hand.',
+      'Students decide when to check their work. I kept keyboard guides and rule references nearby so they can look something up without leaving the exercise.',
   },
   {
     title: 'Give new visitors a way in.',
     description:
-      'Curated sample problems, completed examples and step-by-step walkthroughs let someone explore the product without already knowing how to write a proof.',
+      'Not everyone visiting will know how to write a proof. I added sample problems, completed examples and step-by-step walkthroughs so they have somewhere to start.',
   },
   {
     title: 'Keep the proof in view.',
     description:
-      'The editors build directly around the visual proof or tree. Adding a line or expanding a branch changes the representation the student is working with.',
+      'I built the editors around the proof or tree itself. Adding a line or expanding a branch updates that representation, so students can follow their work as it grows.',
   },
 ];
 
@@ -91,17 +91,17 @@ export const engineeringDecisions = [
   {
     title: 'Separate reasoning from the interface.',
     description:
-      'A pure TypeScript engine checks formulas and proofs independently of React, HTTP and storage. Format-specific adapters handle proof structure while sharing inference rules. Bounded inputs and a deterministic work budget limit checker work.',
+      'The TypeScript engine checks formulas and proofs without depending on React, HTTP or storage. Each proof format handles its own structure while sharing inference rules. Input limits and a deterministic work budget bound how much work the checker can do.',
   },
   {
     title: 'Preserve what was actually assigned.',
     description:
-      'Published problems are immutable versions. Assignments pin those versions, so later authoring changes do not change a student’s problem. Final submissions retain their answers and automatic evidence; instructor adjustments are recorded separately.',
+      'Editing a problem shouldn’t change work a student was already assigned. I use immutable published versions and pin assignments to them. Final submissions retain the student’s answers and automatic results, with instructor adjustments recorded separately.',
   },
   {
     title: 'Keep grades and answers independent.',
     description:
-      'The server controls grade release and answer reveal separately. Student responses omit protected results and reference solutions until the assignment policy permits them. Frontend visibility is a convenience, not the authorization boundary.',
+      'An instructor may want to release grades before revealing the answers. I made those separate policies and enforce them in the API, so hiding a result in the interface isn’t the only thing protecting it.',
   },
 ];
 

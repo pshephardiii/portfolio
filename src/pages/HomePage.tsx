@@ -9,14 +9,16 @@ export function HomePage() {
       <section className="hero" aria-labelledby="intro-title">
         <p className="eyebrow">Paul Shephard · Software Engineer</p>
         <h1 id="intro-title">
-          Thoughtful software.
+          Building web applications,
           <br />
-          <span>From idea to interaction.</span>
+          <span>from interface to backend.</span>
         </h1>
         <div className="hero-bottom">
           <p>
-            Work spanning a logic learning platform and professional
-            applications across the Remynt ecosystem.
+            I’m a full-stack software engineer with a PhD in philosophy and a
+            background teaching formal logic. My work spans fintech applications
+            and LogicLab, a learning platform built from that classroom
+            experience.
           </p>
           <a className="text-link" href="#selected-work">
             Explore the work
@@ -41,9 +43,9 @@ export function HomePage() {
               logic into practice.
             </p>
             <p className="project-description">
-              An interactive platform for truth tables, logical derivations and
-              truth trees. Built around the details that make learning—and
-              teaching—logic work.
+              I built LogicLab out of my experience teaching formal logic.
+              Students practice with truth tables, proofs and truth trees;
+              instructors create problems, assign work and review their answers.
             </p>
             <ul className="tags" aria-label="Project technologies">
               <li>TypeScript</li>
@@ -73,8 +75,8 @@ export function HomePage() {
             <p className="eyebrow">Professional work</p>
             <h3>Remynt</h3>
             <p>
-              A connected product. <br />
-              Work across the stack.
+              Full-stack engineering <br />
+              for an early-stage fintech.
             </p>
             <Link className="text-link" to="/work/remynt">
               Explore professional work
@@ -93,10 +95,15 @@ export function HomePage() {
       <section className="closing-note">
         <p className="eyebrow">Behind the work</p>
         <h2>
-          Good software starts
-          <br />
-          with understanding the problem.
+          Before software,
+          <br />I taught logic.
         </h2>
+        <p className="closing-description">
+          I earned a PhD in philosophy and taught formal logic and ethics at
+          Indiana University. That work meant examining assumptions, working
+          through complicated arguments and finding ways to explain them
+          clearly. Those habits are still useful when I’m building software.
+        </p>
         <Link className="text-link" to="/about">
           A little about me
         </Link>

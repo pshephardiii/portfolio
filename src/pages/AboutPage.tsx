@@ -1,5 +1,10 @@
 import { Link } from 'react-router-dom';
-import { engineeringFocus, experience, targetRoles } from '../content/about';
+import {
+  education,
+  engineeringFocus,
+  experience,
+  targetRoles,
+} from '../content/about';
 import { profile } from '../content/portfolio';
 
 export function AboutPage() {
@@ -15,9 +20,9 @@ export function AboutPage() {
         </p>
         <p className="intro-description">
           I’m a full-stack software engineer working with React, TypeScript,
-          Node.js and PostgreSQL. I build interfaces, APIs and integrations, and
-          enjoy following a problem from the user experience through to the data
-          and business logic underneath it.
+          Node.js and PostgreSQL. At Remynt, I build product features, backend
+          workflows and integrations. I also created LogicLab, drawing on my
+          earlier work teaching formal logic.
         </p>
         <div className="about-actions">
           <a
@@ -43,27 +48,34 @@ export function AboutPage() {
         <div className="about-story">
           <p className="eyebrow">How I work</p>
           <h2 id="approach-title">
-            Understand the problem.
+            Work through the problem.
             <br />
-            Work through the details.
+            Make the decisions clear.
           </h2>
           <p>
-            At Remynt, I’ve worked across frontend experiences, backend
-            workflows and third-party integrations. That has meant translating
-            open-ended business needs into concrete features, including partner
-            reporting, configurable permissions, payment handling and QA
-            tooling.
+            At Remynt, a feature often starts with a business need rather than a
+            detailed specification. I work out what it should do, how it fits
+            the existing system and what needs to happen across the interface,
+            API and data model.
           </p>
           <p>
-            Before software engineering, I taught logic and ethics at Indiana
-            University and earned a PhD in philosophy. That background still
-            shapes how I break down a problem, examine assumptions and explain a
-            technical decision.
+            Before software engineering, I earned a PhD in philosophy and taught
+            logic and ethics at Indiana University. Working through an argument
+            meant making its assumptions clear and checking what followed from
+            them. I use a similar approach with application rules: who should
+            have access, what a licensing change should trigger and which
+            decisions need an audit trail.
           </p>
           <p>
-            LogicLab brings those interests together in an independent project:
-            a place for students to practice formal reasoning through
-            interactive tables, proofs and trees.
+            Teaching also meant explaining complicated ideas to people who
+            hadn’t encountered them before. That experience helps when I need to
+            explain a technical decision to a teammate or work through a
+            requirement with someone outside engineering.
+          </p>
+          <p>
+            LogicLab gave me a way to bring those interests together. I wanted
+            students to have somewhere to practice the reasoning themselves,
+            with feedback on their work and tools for instructors to build on.
           </p>
           <Link className="text-link" to="/work/logiclab">
             Explore LogicLab
@@ -73,8 +85,8 @@ export function AboutPage() {
           <p className="eyebrow">Get in touch</p>
           <h2 id="contact-title">Let’s talk engineering.</h2>
           <p>
-            I’m interested in full-stack, frontend and backend software
-            engineering roles.
+            I’m interested in full-stack and product engineering roles,
+            including opportunities to build on my fintech experience.
           </p>
           <a className="contact-email" href={`mailto:${profile.email}`}>
             {profile.email}
@@ -151,6 +163,28 @@ export function AboutPage() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className="experience-section" aria-labelledby="education-title">
+        <div className="section-heading">
+          <h2 id="education-title">Education</h2>
+        </div>
+        <ul className="experience-list">
+          {education.map((item) => (
+            <li key={item.institution}>
+              <div className="experience-heading">
+                <h3>{item.institution}</h3>
+                <p>{item.date}</p>
+              </div>
+              <div>
+                <p className="experience-role">{item.degree}</p>
+                {item.description && (
+                  <p className="experience-description">{item.description}</p>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="about-contact" aria-labelledby="opportunities-title">

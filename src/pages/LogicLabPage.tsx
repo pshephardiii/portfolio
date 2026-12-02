@@ -24,9 +24,9 @@ export function LogicLabPage() {
           to hands-on practice.
         </p>
         <p className="intro-description">
-          A learning platform for propositional logic. Students build truth
-          tables, construct proofs and explore truth trees; instructors create
-          problems, assign work and review the reasoning behind the answers.
+          I built LogicLab to give students a place to practice the reasoning I
+          used to teach. They construct truth tables, proofs and truth trees;
+          instructors can create problems, assign work and review their answers.
         </p>
         <div className="project-links">
           <a
@@ -88,8 +88,10 @@ export function LogicLabPage() {
         </div>
         <div className="narrative-copy">
           <p>
-            Having taught logic, I wanted a way for students to work through the
-            structure of an argument, rather than simply generate its answer.
+            When I taught logic, getting the answer was only part of the work.
+            Students also needed to show how they got there. I wanted to build a
+            tool that could support that process, with feedback on the steps
+            they had actually taken.
           </p>
           <p>
             A truth table needs intermediate steps. A proof needs assumptions,
@@ -98,8 +100,9 @@ export function LogicLabPage() {
             resulting paths mean.
           </p>
           <p>
-            That makes the interface part of the teaching. It has to make the
-            structure visible without doing the reasoning for the student.
+            That gives the interface a teaching role too. Students need to see
+            the structure of their work and understand the feedback, while still
+            making the decisions themselves.
           </p>
         </div>
       </section>
@@ -131,9 +134,10 @@ export function LogicLabPage() {
             Clear responsibilities.
           </h2>
           <p>
-            A TypeScript monorepo keeps the product’s interfaces, application
-            policies, reasoning and storage connected through explicit
-            boundaries.
+            I kept the formula parser and proof checkers separate from the
+            interface and API. That lets different parts of the application use
+            the same reasoning rules, while keeping assignment policies and
+            storage in their own layers.
           </p>
         </div>
         <ul className="architecture-grid">
@@ -179,9 +183,11 @@ export function LogicLabPage() {
             as well as learning.
           </h2>
           <p>
-            The broader application includes instructor and student workflows.
-            They remain outside the initial public practice sandbox while their
-            interfaces are refined.
+            I built instructor and student workflows alongside independent
+            practice. These are the kinds of tools an educational product needs
+            around the exercises themselves. They’re implemented in the broader
+            application, but aren’t exposed in the public sandbox while I refine
+            their interfaces.
           </p>
         </div>
         <ul>
@@ -198,16 +204,17 @@ export function LogicLabPage() {
         <div>
           <p className="eyebrow">Verification & tradeoffs</p>
           <h2 id="verification-title">
-            Correctness needs
+            Checking the reasoning,
             <br />
-            more than a happy path.
+            including when it goes wrong.
           </h2>
         </div>
         <div className="narrative-copy">
           <p>
-            The project includes engine tests, HTTP and React behavior tests,
-            and PostgreSQL integration checks for persistence and concurrency.
-            Focused local browser checks cover the visual workflows.
+            I test the reasoning engine, API and React workflows separately,
+            with PostgreSQL integration checks for persistence and concurrent
+            updates. I also use focused browser checks to see whether the
+            interactions work as intended.
           </p>
           <p>
             The checker verifies a submitted route through a proof; it does not
@@ -239,9 +246,9 @@ export function LogicLabPage() {
           <p className="eyebrow">Explore further</p>
           <h2 id="explore-title">Take a closer look.</h2>
           <p>
-            Try the live practice sandbox without an account. Sample problems
-            and step-by-step walkthroughs offer a starting point—even if logic
-            is new to you.
+            Try the live practice sandbox without an account. If logic is new to
+            you, load a sample problem and walk through a completed solution one
+            step at a time.
           </p>
         </div>
         <a

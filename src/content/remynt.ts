@@ -18,8 +18,8 @@ export interface RemyntEngineeringProject {
 
 export const remyntWebsite = 'https://getremynt.com/';
 
-// Drafted from Paul's supplied source brief. Metrics and unconfirmed release
-// claims are intentionally excluded; the website is not yet published.
+// Based on Paul’s supplied source brief. Unconfirmed metrics and release
+// claims are excluded; these summaries describe his contributions to team work.
 export const professionalApplications: ProfessionalApplication[] = [
   {
     id: 'partner-portal',
@@ -59,13 +59,13 @@ export const remyntFeaturedProjects: RemyntEngineeringProject[] = [
   {
     id: 'partner-modernization',
     category: 'Product experience & access control',
-    title: 'A more useful partner workspace.',
+    title: 'Redesigning the partner portal.',
     problem:
       'Partners needed clearer account information, more flexible reporting and better ways to collaborate with the internal team.',
     contribution:
-      'I expanded an initial set of improvement requests into a broader portal redesign. I designed the reporting architecture and implemented its backend, built account and payment-history views, and connected partner feature requests to administrative review.',
+      'I took the initial improvement requests through a broader portal redesign, building reporting, account search, payment history and a way for partners to send feature requests to the internal team.',
     significance:
-      'The work connected the partner experience, administrative workflows and backend behavior, with room to extend reporting through additional handlers.',
+      'Partners could find account information and run reports in the portal, with shared reporting code that I could extend as new requirements came up.',
     technicalNotes: [
       'A common report runner handles predefined datasets. The early custom report builder supports aggregations and date ranges, with results rendered as tables or charts and accompanied by report summaries.',
       'I proactively identified the need for configurable access and chose a hybrid role/permission model. Roles provide defaults; individual permissions can add or remove privileges. Route and action permissions are enforced in both the API and UI, and AdminWeb manages the configuration.',
@@ -75,13 +75,13 @@ export const remyntFeaturedProjects: RemyntEngineeringProject[] = [
   {
     id: 'qa-automation',
     category: 'Self-initiated developer tooling',
-    title: 'Make complex release scenarios repeatable.',
+    title: 'Reducing the setup work around release testing.',
     problem:
-      'Testing some releases meant manually editing database records, waiting for scheduled jobs and coordinating third-party events before the actual behavior could be checked.',
+      'Some features were difficult to test because reaching the relevant scenario required changing database records, waiting for scheduled jobs or coordinating third-party events.',
     contribution:
-      'I identified the setup bottleneck and built reusable QA scenarios in the backend, available through the Admin Portal’s server-command system. Scenarios prepare their own data, exercise the relevant workflow and clean up test records.',
+      'I built reusable QA scenarios that handle the preparation, run the relevant workflow and clean up test records afterward. Engineers can run them through the Admin Portal.',
     significance:
-      'This made difficult scenarios easier to reproduce and reduced the manual setup surrounding release testing.',
+      'This made the scenarios easier to reproduce and reduced the manual work needed before we could check a release.',
     technicalNotes: [
       'Scenario execution can invoke scheduled-job handlers directly, optionally bypass third-party calls and simulate webhook events where appropriate. This avoids waiting for external timing just to reach the state under test.',
       'The administrative entry point reuses the shared API’s application behavior. Scenario-specific data setup and cleanup are part of the workflow, rather than a separate set of manual database instructions.',
@@ -90,13 +90,13 @@ export const remyntFeaturedProjects: RemyntEngineeringProject[] = [
   {
     id: 'state-licensing',
     category: 'Business rules & auditability',
-    title: 'Turn state licensing into application behavior.',
+    title: 'Making state licensing rules work across the product.',
     problem:
       'Changes to state-level licensing affect whether debt can be collected and which customer functionality should remain accessible.',
     contribution:
-      'I independently designed the technical solution: license-number fields, collectibility derived from region settings, administrative viewing and editing, an audit trail, and customer-access updates when a region becomes non-collectible.',
+      'I designed and built the licensing configuration, administrative controls and audit trail, with customer access updated when a region’s settings no longer permit collection.',
     significance:
-      'The implementation connected configuration changes to the customer experience while retaining a record of administrative changes.',
+      'A licensing change could flow through to the customer experience, while the team retained a record of who changed the settings.',
     technicalNotes: [
       'The region data model stores licensing information, while application behavior derives collectibility from the configured settings. Administrative changes are audited and flow through to affected customer access.',
       'Related work included region-specific disclosure rendering for Waypoint emails and PostGrid letters. I also implemented debt-validation notice reconciliation that checks Waypoint delivery status and sends a PostGrid fallback letter when needed.',

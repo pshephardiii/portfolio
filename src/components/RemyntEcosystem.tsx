@@ -4,8 +4,8 @@ export function RemyntEcosystem() {
   return (
     <figure className="remynt-ecosystem">
       <div className="ecosystem-header">
-        <span className="eyebrow">Application ecosystem</span>
-        <span>Conceptual overview</span>
+        <span className="eyebrow">Remynt applications</span>
+        <span>Product overview</span>
       </div>
       <div className="ecosystem-applications">
         {professionalApplications.map((app) => (
@@ -25,11 +25,11 @@ export function RemyntEcosystem() {
       <div className="ecosystem-foundations">
         <div>
           <p className="eyebrow">Shared backend · CoreApi</p>
-          <h3>The work behind the workflows.</h3>
+          <h3>A shared API supporting the applications.</h3>
           <p>
-            Business logic, persistence, scheduled jobs, event handling and
-            third-party integrations supporting the product ecosystem. I
-            contributed across these areas; the backend was a team product.
+            I worked on business rules, data models, scheduled jobs and
+            integrations in the shared backend, alongside the rest of the
+            engineering team.
           </p>
         </div>
         <ul
@@ -43,12 +43,6 @@ export function RemyntEcosystem() {
           <li>PostgreSQL</li>
         </ul>
       </div>
-      <figcaption>
-        Application responsibilities, not a deployment or network diagram.
-        Marketing uses Contentful; the applications do not all share identical
-        authentication or infrastructure. The separate investor demo is
-        described below.
-      </figcaption>
     </figure>
   );
 }

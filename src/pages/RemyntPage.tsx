@@ -17,19 +17,19 @@ export function RemyntPage() {
         <p className="eyebrow">Professional work · Fintech</p>
         <h1>Remynt</h1>
         <p className="page-deck">
-          Across the interface,
+          Building fintech software,
           <br />
-          through to the business logic.
+          across the stack.
         </p>
         <p className="intro-description">
-          As a full-stack software engineer at Remynt, an early-stage fintech
-          focused on credit building and debt repayment, I worked across
-          partner, customer and administrative experiences—and the backend
-          connecting them.
+          Remynt is an early-stage fintech focused on credit building and debt
+          repayment. As a full-stack engineer, I’ve worked across its partner,
+          customer and administrative applications, along with the shared API.
         </p>
         <p className="intro-description">
-          My work ranged from independently designed product improvements to
-          reusable QA tooling and auditable operational workflows.
+          My work includes a partner portal redesign, payment integrations,
+          licensing and permission rules, and QA tools that make release
+          scenarios easier to reproduce.
         </p>
         <a
           className="text-link"
@@ -96,9 +96,8 @@ export function RemyntPage() {
             Connected engineering work.
           </h2>
           <p>
-            The monorepo brought several product experiences together. These
-            summaries distinguish the applications’ responsibilities from my own
-            contributions.
+            These applications serve different parts of the business. Open “My
+            contributions” to see some of the features I worked on in each one.
           </p>
         </div>
         <RemyntEcosystem />
@@ -147,9 +146,9 @@ export function RemyntPage() {
             Self-initiated · Dedicated demonstration app
           </p>
           <h2 id="demo-title">
-            A demo with its
+            A separate app
             <br />
-            own responsibilities.
+            for investor demos.
           </h2>
         </div>
         <div>
@@ -161,10 +160,10 @@ export function RemyntPage() {
             testing.
           </p>
           <p>
-            I reused shared frontend components and kept backend calls only
-            where third-party embedded components required them. The rest of the
-            demonstration bypasses backend functionality, keeping its purpose
-            distinct from the engineering test environment.
+            I reused the customer app’s React components and kept backend calls
+            only where third-party embedded components needed them. This gave
+            demonstrations a dedicated environment without taking over the
+            sandbox engineers used for testing.
           </p>
         </div>
       </section>
@@ -172,9 +171,9 @@ export function RemyntPage() {
       <section className="remynt-ownership" aria-labelledby="ownership-title">
         <p className="eyebrow">Working in a small team</p>
         <h2 id="ownership-title">
-          Taking ownership
+          Working out what to build,
           <br />
-          without losing the wider context.
+          then seeing it through.
         </h2>
         <p>
           Some projects began with a business need; others, like QA automation,
